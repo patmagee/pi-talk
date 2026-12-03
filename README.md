@@ -72,7 +72,7 @@ Use `status` for the current address, inbound mode, and queue count. `list` acce
 
 ## Delivery
 
-The extension checks its in-memory inbox once per second. It submits one accepted message at a time through Pi's custom-message steering API. During active work, Pi delivers it at a safe boundary without interrupting a running tool. When idle, the message starts a model turn. Long synchronous operations can delay the timer.
+The extension checks its in-memory inbox once per second. It submits one accepted message at a time through Pi's custom-message steering API. During active work, Pi delivers it at a safe boundary without interrupting a running tool. If the message interrupts an active task, Pi Talk tells the agent to finish the authorized peer work, then continue the interrupted task at its next unfinished step. The model can still stop without resuming. When a peer message starts a run in an idle session, Pi Talk identifies that run and tells the agent not to resume earlier work unless the user asks. Long synchronous operations can delay the timer.
 
 If Pi already has queued user messages, automatic inbox delivery waits. Pi Talk also permits only one submitted custom message until Pi reports that it has consumed it. The status display distinguishes queued messages from that submitted message. The agent can use `check` to read up to ten accepted messages through a tool result. This does not release held messages. Messages are plain text; slash commands and attachment mentions in peer text are not expanded.
 
